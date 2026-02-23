@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Activity 6 - Hex Allain J. Guirigay</title>
+
+<!-- jQuery Library -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<style>
+
+body{
+    font-family: "Times New Roman", serif;
+    margin: 30px;
+}
+
+input{
+    width:160px;
+}
+
+.result{
+    display:none;
+    margin-top:5px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h2><b>Math in jQuery</b></h2>
+
+<ol>
+</ol>
+
+<hr>
+
+<label>First Number:</label>
+<input type="text" id="num1">
+
+<select id="operator">
+<option value="+">+</option>
+<option value="-">-</option>
+<option value="/">/</option>
+<option value="*">*</option>
+</select>
+
+<label>Second Number:</label>
+<input type="text" id="num2">
+
+<br><br>
+
+<button id="solve">Solve</button>
+
+<p id="result" class="result">Result: 0</p>
+
+
+<script>
+
+$(document).ready(function(){
+
+    // RESET when page refresh
+    $("#num1").val(0);
+    $("#num2").val(0);
+    $("#result").hide();
+
+    // SOLVE function
+    $("#solve").click(function(){
+
+        let n1 = parseFloat($("#num1").val());
+        let n2 = parseFloat($("#num2").val());
+        let op = $("#operator").val();
+
+        let answer = 0;
+
+        if(op==="+") answer = n1 + n2;
+        if(op==="-") answer = n1 - n2;
+        if(op==="*") answer = n1 * n2;
+        if(op==="/") answer = n1 / n2;
+
+        $("#result").show();
+        $("#result").html("Result: " + answer);
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
