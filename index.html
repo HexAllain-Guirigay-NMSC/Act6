@@ -30,9 +30,6 @@ input{
 
 <h2><b>Math in jQuery</b></h2>
 
-<ol>
-</ol>
-
 <hr>
 
 <label>First Number:</label>
@@ -52,34 +49,44 @@ input{
 
 <button id="solve">Solve</button>
 
-<p id="result" class="result">Result: 0</p>
+<p id="result" class="result"></p>
 
 
 <script>
 
 $(document).ready(function(){
 
-    // RESET when page refresh
-    $("#num1").val(0);
-    $("#num2").val(0);
-    $("#result").hide();
+    // Reset when page loads
+    $("#num1").val("");
+    $("#num2").val("");
+    $("#result").hide().text("");
 
-    // SOLVE function
     $("#solve").click(function(){
 
-        let n1 = parseFloat($("#num1").val());
-        let n2 = parseFloat($("#num2").val());
+        let num1 = $("#num1").val().trim();
+        let num2 = $("#num2").val().trim();
+
+        // Regex: numbers, decimals, negatives only
+        let validNumber = /^-?\d+(\.\d+)?$/;
+
+        // If empty or invalid input → do nothing
+        if(num1 === "" || num2 === "" || !validNumber.test(num1) || !validNumber.test(num2)){
+            $("#result").hide();
+            return;
+        }
+
+        let n1 = parseFloat(num1);
+        let n2 = parseFloat(num2);
         let op = $("#operator").val();
+        let answer;
 
-        let answer = 0;
-
-        if(op==="+") answer = n1 + n2;
-        if(op==="-") answer = n1 - n2;
-        if(op==="*") answer = n1 * n2;
-        if(op==="/") answer = n1 / n2;
+        if(op === "+") answer = n1 + n2;
+        if(op === "-") answer = n1 - n2;
+        if(op === "*") answer = n1 * n2;
+        if(op === "/") answer = n1 / n2;
 
         $("#result").show();
-        $("#result").html("Result: " + answer);
+        $("#result").text("Result: " + answer);
 
     });
 
